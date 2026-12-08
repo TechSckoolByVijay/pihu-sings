@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import os
 import shutil
 import tempfile
@@ -17,7 +18,13 @@ from . import export, ingest, jobs, library, lyrics, separate
 from .audio_engine import engine, list_devices, load_settings, save_settings
 
 WEB = library.ROOT / "web"
-app = FastAPI(title="Pihu Sings")
+@contextlib.asynccontextmanager
+async def _lifespan(_app):
+    _quiet_disconnects()
+    yield
+
+
+app = FastAPI(title="Pihu Sings", lifespan=_lifespan)
 
 # Give the whole app (audio + AI work) high CPU priority, as requested.
 try:
@@ -30,6 +37,23 @@ for _s in library.list_songs():
     _bad = {k: "error" for k, v in _s.get("steps", {}).items() if v == "running"}
     if _bad:
         library.update_meta(_s["id"], steps=_bad)
+
+
+def _quiet_disconnects():
+    """Windows reports every closed browser connection (refresh, closed tab) as a
+    ConnectionResetError traceback. It's harmless, so don't print it."""
+    loop = asyncio.get_running_loop()
+    default = loop.get_exception_handler()
+
+    def handler(lp, ctx):
+        if isinstance(ctx.get("exception"), (ConnectionResetError, ConnectionAbortedError)):
+            return
+        if default:
+            default(lp, ctx)
+        else:
+            lp.default_exception_handler(ctx)
+
+    loop.set_exception_handler(handler)
 
 
 def _not_found(e: Exception):

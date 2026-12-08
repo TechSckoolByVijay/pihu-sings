@@ -56,8 +56,11 @@ def _get_whisper():
     global _whisper
     if _whisper is None:
         from faster_whisper import WhisperModel
-        _whisper = WhisperModel(WHISPER_MODEL, device="cpu", compute_type="int8",
-                                cpu_threads=os.cpu_count() or 8)
+        kw = dict(device="cpu", compute_type="int8", cpu_threads=os.cpu_count() or 8)
+        try:  # already downloaded: stay fully offline, no Hugging Face calls
+            _whisper = WhisperModel(WHISPER_MODEL, local_files_only=True, **kw)
+        except Exception:  # noqa: BLE001  first run: download it
+            _whisper = WhisperModel(WHISPER_MODEL, **kw)
     return _whisper
 
 

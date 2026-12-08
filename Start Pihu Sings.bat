@@ -7,5 +7,7 @@ if not exist ".venv\Scripts\python.exe" (
 )
 echo Starting Pihu Sings... your browser will open. Keep this window open while singing.
 set HF_HUB_DISABLE_SYMLINKS_WARNING=1
+set HF_HUB_DISABLE_TELEMETRY=1
+set HF_HUB_VERBOSITY=error
 ".venv\Scripts\python.exe" -m app.server
 pause
