@@ -1,0 +1,13 @@
+# Python environment (recreated by setup.ps1)
+.venv/
+__pycache__/
+*.pyc
+
+# Songs, recordings and exports: personal and large
+library/
+
+# Local machine settings (audio devices, calibration) and secrets
+settings.json
+.env
+
+*.tmp

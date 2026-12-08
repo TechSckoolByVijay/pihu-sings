@@ -1,0 +1,12 @@
+numpy<2
+demucs
+faster-whisper
+yt-dlp
+fastapi
+uvicorn[standard]
+python-multipart
+sounddevice
+soundfile
+psutil
+python-dotenv
+openai

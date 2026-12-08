@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pihu Sings</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎤</text></svg>">
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a href="#/" class="brand"><span class="logo">♪</span> Pihu Sings</a>
+  <div class="spacer"></div>
+  <div id="meter-mini" class="meter-mini" title="Mic level"><div></div></div>
+  <button class="ghost" id="btn-settings">Audio settings</button>
+</header>
+<main id="view"></main>
+
+<dialog id="dlg-settings">
+  <form method="dialog" class="dlg">
+    <h2>Audio settings</h2>
+    <label>Microphone<select id="set-input"></select></label>
+    <label>Headphones / output<select id="set-output"></select></label>
+    <p class="hint">Best setup: Blue Yeti selected for both, with wired headphones plugged into the Yeti's headphone jack.
+      She'll hear the music and her own voice with zero delay.</p>
+    <div class="row">
+      <button type="button" id="btn-test-mic">Test mic</button>
+      <div class="meter"><div id="set-meter"></div></div>
+    </div>
+    <p class="hint" id="mic-hint">Sing at full volume: the bar should mostly stay in the green and touch yellow on the loudest notes.
+      If it hits red, turn down the gain knob on the back of the Yeti.</p>
+    <h3>Sync calibration</h3>
+    <p class="hint">Measures the exact delay of your setup so the voice lands perfectly on the beat. Put on the headphones' volume
+      to medium, hold <b>one ear-cup right against the front of the mic</b>, then click Calibrate. It plays 8 clicks (about 5 seconds).</p>
+    <div class="row">
+      <button type="button" id="btn-calibrate">Calibrate</button>
+      <span id="cal-result" class="hint"></span>
+    </div>
+    <details><summary>Advanced</summary>
+      <label class="check"><input type="checkbox" id="set-exclusive"> Exclusive mode (lowest latency; other apps' sound is blocked while singing)</label>
+      <label>Sample rate<select id="set-sr"><option>48000</option><option>44100</option></select></label>
+    </details>
+    <div class="row end"><button value="close" class="primary">Done</button></div>
+  </form>
+</dialog>
+
+<script src="/web/app.js"></script>
+</body>
+</html>
